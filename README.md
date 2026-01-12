@@ -11,3 +11,5 @@ python bubble_sort.py --random 10
 ```
 
 Це демонстраційний приклад — мета показати робочий процес: зміна коду → коміт → пуш → PR.
+ 
+Note: small edit to trigger a PR comparison (2026-01-12).
