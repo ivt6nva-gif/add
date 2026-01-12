@@ -1,13 +1,21 @@
-"""Проста реалізація бульбашкового сорту для демонстрації.
+"""Проста реалізація бульбашкового сорту з CLI-демо та тестом.
 
-Запустіть `python bubble_sort.py` щоб побачити приклад.
+Запустіть як модуль або викличте функцію `bubble_sort` з вашого коду.
+Приклад:
+    python bubble_sort.py --nums 5 3 8 1
+
 """
 
-from typing import List
+from typing import List, Iterable
+import argparse
+import random
 
 
 def bubble_sort(arr: List[int]) -> List[int]:
-    """Sort list in-place using bubble sort and return it."""
+    """Сортує список `arr` бульбашковим методом і повертає його.
+
+    Операція виконується ін‑плейс, але також повертається посилання на той самий список.
+    """
     n = len(arr)
     for i in range(n):
         swapped = False
@@ -20,13 +28,29 @@ def bubble_sort(arr: List[int]) -> List[int]:
     return arr
 
 
-def main() -> None:
-    sample = [64, 34, 25, 12, 22, 11, 90]
-    print("Before:", sample)
-    sorted_sample = bubble_sort(sample.copy())
-    print("After:", sorted_sample)
-    assert sorted_sample == sorted([64, 34, 25, 12, 22, 11, 90])
+def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
+    p = argparse.ArgumentParser(description="Bubble sort demo")
+    p.add_argument("--nums", nargs="*", type=int, help="Numbers to sort")
+    p.add_argument("--random", type=int, metavar="N", help="Generate N random integers")
+    return p.parse_args(list(argv) if argv else None)
+
+
+def main(argv: Iterable[str] | None = None) -> int:
+    args = parse_args(argv)
+    if args.nums:
+        arr = args.nums
+    elif args.random:
+        arr = [random.randint(0, 100) for _ in range(args.random)]
+    else:
+        arr = [64, 34, 25, 12, 22, 11, 90]
+
+    print("Before:", arr)
+    sorted_arr = bubble_sort(arr.copy())
+    print("After:", sorted_arr)
+    # Невелика перевірка
+    assert sorted_arr == sorted(arr)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
